@@ -35,7 +35,7 @@ describe("save logic", () => {
     save.unlockedCourses = [1, 2];
     save.currentCourse = 2;
     save.mute = true;
-    save.ageGroup = "under13";
+    save.ageGroup = "under16";
     writeSave(storage, save);
 
     const loaded = loadSave(storage);
@@ -48,7 +48,7 @@ describe("save logic", () => {
     expect(loaded.unlockedCourses).toEqual([1, 2]);
     expect(loaded.currentCourse).toBe(2);
     expect(loaded.mute).toBe(true);
-    expect(loaded.ageGroup).toBe("under13");
+    expect(loaded.ageGroup).toBe("under16");
   });
 
   it("sanitizes hostile or partial payloads", () => {
@@ -69,5 +69,12 @@ describe("save logic", () => {
     expect(cleaned.mute).toBe(false);
     expect(cleaned.rocketByCourse[1]).toBe(3);
     expect(cleaned.rocketByCourse[2]).toBe(0);
+  });
+
+  it("carries old Under 13 / 13+ answers over to the 16+ checkbox", () => {
+    expect(sanitizeSave({ ageGroup: "under13" }).ageGroup).toBe("under16");
+    expect(sanitizeSave({ ageGroup: "13plus" }).ageGroup).toBe("16plus");
+    expect(sanitizeSave({ ageGroup: "16plus" }).ageGroup).toBe("16plus");
+    expect(sanitizeSave({ ageGroup: "under16" }).ageGroup).toBe("under16");
   });
 });

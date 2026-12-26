@@ -141,12 +141,6 @@ export class UI {
 
   refreshShop(save: SaveData): void {
     this.els.shopList.innerHTML = "";
-    if (save.ageGroup === "under13") {
-      const note = document.createElement("p");
-      note.className = "shop-note";
-      note.textContent = "Ask a grown-up before any simulated shop purchase.";
-      this.els.shopList.append(note);
-    }
     for (const item of SHOP_ITEMS) {
       const row = document.createElement("button");
       row.className = "shop-item";
@@ -174,8 +168,10 @@ export class UI {
   }
 
   private bind(): void {
-    this.els.under13.addEventListener("click", () => this.handlers.onAge("under13"));
-    this.els.plus13.addEventListener("click", () => this.handlers.onAge("13plus"));
+    this.els.ageContinue.addEventListener("click", () => {
+      const checked = (this.els.ageCheck as HTMLInputElement).checked;
+      this.handlers.onAge(checked ? "16plus" : "under16");
+    });
     this.els.slingshot.addEventListener("click", () => this.handlers.onUpgrade("slingshot"));
     this.els.rocket.addEventListener("click", () => this.handlers.onUpgrade("rocket"));
     this.els.income.addEventListener("click", () => this.handlers.onUpgrade("income"));
@@ -194,11 +190,14 @@ function template(): string {
     <div class="age-modal" data-el="age">
       <div class="panel">
         <p class="eyebrow">OrbitFling</p>
-        <h1>How old is the pilot?</h1>
+        <h1>Confirm the pilot's age</h1>
         <p>This all-ages game uses clearly labeled test ads and a simulated shop. No real purchases are made.</p>
+        <label class="age-check" for="age-16plus">
+          <input type="checkbox" id="age-16plus" data-el="ageCheck" checked />
+          <span>I am 16 or older</span>
+        </label>
         <div class="age-actions">
-          <button data-el="under13">Under 13</button>
-          <button data-el="plus13">13+</button>
+          <button data-el="ageContinue">Continue</button>
         </div>
       </div>
     </div>
