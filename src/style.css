@@ -1,0 +1,386 @@
+:root {
+  color-scheme: dark;
+  --ink: #f4f7fb;
+  --muted: #c5d2e0;
+  --panel: rgba(8, 20, 36, 0.82);
+  --line: rgba(255, 255, 255, 0.14);
+  --gold: #ffd166;
+  --coral: #ff7a45;
+  --mint: #7dffc3;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  background: #071422;
+  color: var(--ink);
+}
+
+#app,
+#game-canvas,
+#ui-root {
+  position: fixed;
+  inset: 0;
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+#ui-root {
+  pointer-events: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.hud,
+.upgrade-bar,
+.flight-readout,
+.boost,
+.age-modal,
+.results,
+.shop,
+.ad-overlay,
+.hud button,
+.upgrade-bar button,
+.shop button,
+.results button,
+.age-modal button,
+.chips button {
+  pointer-events: auto;
+}
+
+.hud {
+  position: absolute;
+  top: calc(10px + var(--safe-top));
+  left: calc(10px + var(--safe-left));
+  right: calc(10px + var(--safe-right));
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  align-items: start;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.course-line,
+.best,
+.flight-readout p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.chips {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.chip {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.chip.active {
+  background: #1d4f78;
+}
+
+.hud-right {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.coin-pill,
+.hud-right button,
+.shop-head button,
+.results button,
+.age-actions button {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 12px;
+}
+
+.coin-pill {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.speedo {
+  justify-self: center;
+  text-align: center;
+}
+
+.dial {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(7, 20, 34, 0.7), rgba(7, 20, 34, 0.2)),
+    conic-gradient(from 210deg, #3ec6ff, #ffd166, #ff7a45);
+  position: relative;
+  margin: 0 auto;
+}
+
+.needle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  height: 30px;
+  background: #fff;
+  transform-origin: 50% 100%;
+  translate: -50% -100%;
+}
+
+.speed-read {
+  margin-top: 4px;
+  font-weight: 800;
+}
+
+.speed-read small {
+  display: block;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.flight-readout {
+  position: absolute;
+  left: 50%;
+  top: calc(108px + var(--safe-top));
+  transform: translateX(-50%);
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.flight-readout div:first-child {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.upgrade-bar {
+  position: absolute;
+  left: calc(8px + var(--safe-left));
+  right: calc(8px + var(--safe-right));
+  bottom: calc(8px + var(--safe-bottom));
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.upgrade-bar button {
+  min-height: 74px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+}
+
+.upgrade-bar span {
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.upgrade-bar small {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.upgrade-bar em {
+  color: var(--gold);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.upgrade-bar button.poor {
+  opacity: 0.62;
+}
+
+.boost {
+  position: absolute;
+  right: calc(12px + var(--safe-right));
+  bottom: calc(18px + var(--safe-bottom));
+  background: linear-gradient(180deg, #ff9a62, #ff5d4a);
+  border-radius: 999px;
+  padding: 12px 16px;
+  font-weight: 800;
+}
+
+.age-modal,
+.results,
+.ad-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 10, 18, 0.62);
+  display: grid;
+  place-items: center;
+  padding: calc(16px + var(--safe-top)) calc(16px + var(--safe-right)) calc(16px + var(--safe-bottom))
+    calc(16px + var(--safe-left));
+}
+
+.panel {
+  width: min(420px, 100%);
+  background: #10243a;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 20px;
+  text-align: center;
+}
+
+.eyebrow {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.age-actions,
+.results .panel {
+  display: grid;
+  gap: 10px;
+}
+
+.age-actions {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 16px;
+}
+
+.shop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(340px, 92vw);
+  height: 100%;
+  background: #0d1d30;
+  border-left: 1px solid var(--line);
+  padding: calc(16px + var(--safe-top)) 14px calc(16px + var(--safe-bottom));
+  transform: translateX(110%);
+  transition: transform 0.22s ease;
+  overflow: auto;
+  pointer-events: auto;
+}
+
+.shop.open {
+  transform: translateX(0);
+}
+
+.shop-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.shop-note {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.shop-item {
+  width: 100%;
+  text-align: left;
+  background: #16304a;
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  display: grid;
+  gap: 2px;
+}
+
+.shop-item span {
+  color: var(--gold);
+}
+
+.shop-item small {
+  color: var(--muted);
+}
+
+.ad-count {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--mint);
+}
+
+@media (max-width: 720px) {
+  .hud {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .hud-right {
+    justify-content: flex-start;
+  }
+
+  .speedo {
+    position: absolute;
+    top: calc(86px + var(--safe-top));
+    right: calc(10px + var(--safe-right));
+    justify-self: end;
+  }
+
+  .dial {
+    width: 64px;
+    height: 64px;
+  }
+
+  .needle {
+    height: 24px;
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .upgrade-bar button {
+    min-height: 68px;
+  }
+
+  .flight-readout {
+    top: calc(168px + var(--safe-top));
+    width: min(240px, 62vw);
+    left: calc(10px + var(--safe-left));
+    transform: none;
+    text-align: left;
+  }
+}
